@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FinanceOrbit | Vacation Membership Financing Calculator</title>
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet">
+  
+  <!-- FontAwesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-background">
+    <div class="glow-sphere sphere-1"></div>
+    <div class="glow-sphere sphere-2"></div>
+  </div>
+
+  <div class="app-container">
+    <!-- Header -->
+    <header class="app-header">
+      <div class="brand">
+        <div class="brand-icon">
+          <i class="fa-solid fa-chart-pie"></i>
+        </div>
+        <div>
+          <h1>FinanceOrbit</h1>
+          <p class="subtitle">Vacation Membership Financing Calculator</p>
+        </div>
+      </div>
+      <div class="header-actions">
+        <span class="live-rate-badge" id="rateBadge"><i class="fa-solid fa-arrows-rotate"></i> 1 USD = 1.00 USD</span>
+      </div>
+    </header>
+
+    <!-- Main Workspace -->
+    <main class="calculator-grid">
+      
+      <!-- Input Panel -->
+      <section class="panel input-panel">
+        
+        <!-- Section 1: Sale Information -->
+        <div class="form-group-card">
+          <div class="card-title">
+            <i class="fa-solid fa-receipt"></i>
+            <h3>Sale Information</h3>
+          </div>
+
+          <div class="field-grid">
+            <div class="field full-width">
+              <label for="total">Total Investment Amount</label>
+              <div class="input-wrapper prefix">
+                <span class="currency-symbol">$</span>
+                <input id="total" type="number" placeholder="35,000" value="35000" min="0" step="500">
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="investmentPercent">Initial Investment (%)</label>
+              <div class="select-wrapper">
+                <select id="investmentPercent">
+                  <option value="0.40" selected>40% Initial</option>
+                  <option value="0.30">30% Initial</option>
+                  <option value="0.25">25% Initial</option>
+                  <option value="0.20">20% Initial</option>
+                  <option value="0.10">10% Initial</option>
+                </select>
+                <i class="fa-solid fa-chevron-down select-icon"></i>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="admin">Administration Cost</label>
+              <div class="select-wrapper">
+                <select id="admin">
+                  <option value="1920" selected>$1,920</option>
+                  <option value="2290">$2,290</option>
+                  <option value="3039">$3,039</option>
+                </select>
+                <i class="fa-solid fa-chevron-down select-icon"></i>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Section 2: Finco Financing -->
+        <div class="form-group-card">
+          <div class="card-title">
+            <i class="fa-solid fa-plane-departure"></i>
+            <h3>Finco Financing</h3>
+          </div>
+
+          <div class="field-grid">
+            <div class="field">
+              <label for="fly">Flight Absorber</label>
+              <div class="select-wrapper">
+                <select id="fly">
+                  <option value="no" selected>Without Flight Absorber</option>
+                  <option value="yes">With Flight Absorber</option>
+                </select>
+                <i class="fa-solid fa-chevron-down select-icon"></i>
+              </div>
+            </div>
+
+            <div class="field absorber-control">
+              <label for="flyValue">Flight Absorber Value</label>
+              <div class="select-wrapper">
+                <select id="flyValue">
+                  <option value="1980" selected>$1,980</option>
+                  <option value="1300">$1,300</option>
+                  <option value="700">$700</option>
+                </select>
+                <i class="fa-solid fa-chevron-down select-icon"></i>
+              </div>
+            </div>
+
+            <div class="field absorber-control">
+              <label for="flyQty">Flight Absorber Qty</label>
+              <input id="flyQty" type="number" value="1" min="0" max="20">
+            </div>
+
+            <div class="field">
+              <label for="months">Finco Term (Months)</label>
+              <div class="select-wrapper">
+                <select id="months">
+                  <option value="4">4 Months</option>
+                  <option value="5">5 Months</option>
+                  <option value="6">6 Months</option>
+                  <option value="7">7 Months</option>
+                  <option value="8" selected>8 Months</option>
+                  <option value="9">9 Months</option>
+                  <option value="10">10 Months</option>
+                  <option value="11">11 Months</option>
+                  <option value="12">12 Months</option>
+                </select>
+                <i class="fa-solid fa-chevron-down select-icon"></i>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Section 3: Balance & Currency -->
+        <div class="form-group-card">
+          <div class="card-title">
+            <i class="fa-solid fa-scale-balanced"></i>
+            <h3>Balance & Currency</h3>
+          </div>
+
+          <div class="field-grid">
+            <div class="field">
+              <label for="balanceMonths">Balance Term (Months)</label>
+              <input id="balanceMonths" type="number" value="60" min="1" max="180">
+            </div>
+
+            <div class="field">
+              <label for="balanceRate">Interest Rate (%)</label>
+              <div class="input-wrapper suffix">
+                <input id="balanceRate" type="number" step="0.01" value="16.9">
+                <span class="input-suffix">%</span>
+              </div>
+            </div>
+
+            <div class="field full-width">
+              <label for="currency">Target Currency Display</label>
+              <div class="select-wrapper">
+                <select id="currency">
+                  <option value="USD" selected>🇺🇸 USD - US Dollar</option>
+                  <option value="AUD">🇦🇺 AUD - Australian Dollar</option>
+                  <option value="AWG">🇦🇼 AWG - Aruban Florin</option>
+                  <option value="BBD">🇧🇧 BBD - Barbados Dollar</option>
+                  <option value="BMD">🇧🇲 BMD - Bermudian Dollar</option>
+                  <option value="BRL">🇧🇷 BRL - Brazilian Real</option>
+                  <option value="BSD">🇧🇸 BSD - Bahamian Dollar</option>
+                  <option value="CAD">🇨🇦 CAD - Canadian Dollar</option>
+                  <option value="CHF">🇨🇭 CHF - Swiss Franc</option>
+                  <option value="CLP">🇨🇱 CLP - Chilean Peso</option>
+                  <option value="CNY">🇨🇳 CNY - Chinese Yuan</option>
+                  <option value="COP">🇨🇴 COP - Colombian Peso</option>
+                  <option value="CRC">🇨🇷 CRC - Costa Rican Colón</option>
+                  <option value="CZK">🇨🇿 CZK - Czech Koruna</option>
+                  <option value="DKK">🇩🇰 DKK - Danish Krone</option>
+                  <option value="DOP">🇩🇴 DOP - Dominican Peso</option>
+                  <option value="EUR">🇪🇺 EUR - Euro</option>
+                  <option value="GBP">🇬🇧 GBP - British Pound</option>
+                  <option value="GTQ">🇬🇹 GTQ - Guatemalan Quetzal</option>
+                  <option value="HKD">🇭🇰 HKD - Hong Kong Dollar</option>
+                  <option value="HNL">🇭🇳 HNL - Honduran Lempira</option>
+                  <option value="ILS">🇮🇱 ILS - Israeli Shekel</option>
+                  <option value="INR">🇮🇳 INR - Indian Rupee</option>
+                  <option value="JMD">🇯🇲 JMD - Jamaican Dollar</option>
+                  <option value="JPY">🇯🇵 JPY - Japanese Yen</option>
+                  <option value="KRW">🇰🇷 KRW - South Korean Won</option>
+                  <option value="KYD">🇰🇾 KYD - Cayman Islands Dollar</option>
+                  <option value="MXN">🇲🇽 MXN - Mexican Peso</option>
+                  <option value="NIO">🇳🇮 NIO - Nicaraguan Córdoba</option>
+                  <option value="NOK">🇳🇴 NOK - Norwegian Krone</option>
+                  <option value="NZD">🇳🇿 NZD - New Zealand Dollar</option>
+                  <option value="PAB">🇵🇦 PAB - Panamanian Balboa</option>
+                  <option value="PEN">🇵🇪 PEN - Peruvian Sol</option>
+                  <option value="PLN">🇵🇱 PLN - Polish Złoty</option>
+                  <option value="QAR">🇶🇦 QAR - Qatari Riyal</option>
+                  <option value="RON">🇷🇴 RON - Romanian Leu</option>
+                  <option value="RUB">🇷🇺 RUB - Russian Ruble</option>
+                  <option value="SAR">🇸🇦 SAR - Saudi Riyal</option>
+                  <option value="SEK">🇸🇪 SEK - Swedish Krona</option>
+                  <option value="SGD">🇸🇬 SGD - Singapore Dollar</option>
+                  <option value="THB">🇹🇭 THB - Thai Baht</option>
+                  <option value="TRY">🇹🇷 TRY - Turkish Lira</option>
+                  <option value="TTD">🇹🇹 TTD - Trinidad & Tobago Dollar</option>
+                  <option value="UYU">🇺🇾 UYU - Uruguayan Peso</option>
+                  <option value="XCD">🇦🇬 XCD - East Caribbean Dollar</option>
+                  <option value="ZAR">🇿🇦 ZAR - South African Rand</option>
+                </select>
+                <i class="fa-solid fa-chevron-down select-icon"></i>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Actions -->
+        <div class="action-bar">
+          <button class="btn btn-primary" onclick="calculate()">
+            <i class="fa-solid fa-bolt"></i> Generate Quote
+          </button>
+          <button class="btn btn-secondary" onclick="resetQuote()">
+            <i class="fa-solid fa-rotate-left"></i> Reset
+          </button>
+        </div>
+      </section>
+
+      <!-- Output Panel / Live Dashboard -->
+      <section class="panel output-panel">
+        <div class="summary-header">
+          <h2><i class="fa-solid fa-file-invoice-dollar"></i> Quote Summary</h2>
+          <button class="btn-icon" title="Copy Summary" onclick="copyQuoteToClipboard()">
+            <i class="fa-regular fa-copy"></i>
+          </button>
+        </div>
+
+        <div id="output" class="output-content">
+          <!-- Dynamic Content Rendered Here -->
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
